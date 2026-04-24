@@ -134,4 +134,23 @@ class NotificationService {
       print('Error creating chat notification: $e');
     }
   }
+  /// Mark all chat notifications from a specific sender as read
+  static Future<void> markChatNotificationsAsRead(String userId, String senderId) async {
+    try {
+      final snapshot = await _firestore.collection('notifications')
+          .where('userId', isEqualTo: userId)
+          .where('type', isEqualTo: 'chat')
+          .where('relatedUserId', isEqualTo: senderId)
+          .where('isRead', isEqualTo: false)
+          .get();
+      
+      final batch = _firestore.batch();
+      for (var doc in snapshot.docs) {
+        batch.update(doc.reference, {'isRead': true});
+      }
+      await batch.commit();
+    } catch (e) {
+      print('Error marking chat notifications as read: $e');
+    }
+  }
 }
