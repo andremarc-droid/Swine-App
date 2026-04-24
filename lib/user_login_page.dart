@@ -203,7 +203,6 @@ class _UserLoginPageState extends State<UserLoginPage> {
                               }
                               return;
                             }
-
                             // Success - AuthGate will handle the redirect
                             if (mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
