@@ -79,6 +79,7 @@ class NotificationsPage extends StatelessWidget {
         stream: FirebaseFirestore.instance
             .collection('notifications')
             .where('userId', isEqualTo: currentUser.uid)
+            .where('type', whereIn: ['new_post', 'announcement', 'health_guideline', 'feeding_info'])
             .orderBy('createdAt', descending: true)
             .limit(50)
             .snapshots(),

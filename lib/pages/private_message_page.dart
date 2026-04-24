@@ -29,10 +29,12 @@ class _PrivateMessagePageState extends State<PrivateMessagePage> {
   User? currentUser;
   late String chatId;
   bool _chatInitialized = false;
+  String? _displayName;
 
   @override
   void initState() {
     super.initState();
+    _displayName = widget.receiverName;
     currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser == null) return;
 
@@ -43,6 +45,18 @@ class _PrivateMessagePageState extends State<PrivateMessagePage> {
     
     // Initialize chat document if it doesn't exist
     _initializeChat();
+    
+    // Mark notifications as read
+    _markNotificationsAsRead();
+  }
+
+  Future<void> _markNotificationsAsRead() async {
+    if (currentUser != null) {
+      await NotificationService.markChatNotificationsAsRead(
+        currentUser!.uid,
+        widget.receiverId,
+      );
+    }
   }
 
   Future<void> _initializeChat() async {
@@ -159,7 +173,7 @@ class _PrivateMessagePageState extends State<PrivateMessagePage> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(widget.receiverName),
+            Text(_displayName ?? widget.receiverName),
             if (widget.postName != null)
               Text(
                 'Inquiry: ${widget.postName}',

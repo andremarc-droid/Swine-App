@@ -93,7 +93,6 @@ class AuthGate extends StatelessWidget {
 
             if (!docSnapshot.hasData || !docSnapshot.data!.exists) {
               // User doc doesn't exist yet. This happens during signup.
-              // We wait for it instead of signing out.
               return const Scaffold(
                 body: Center(
                   child: Column(
