@@ -27,6 +27,7 @@ class NotificationBell extends StatelessWidget {
       stream: FirebaseFirestore.instance
           .collection('notifications')
           .where('userId', isEqualTo: currentUser.uid)
+          .where('type', whereIn: ['new_post', 'announcement', 'health_guideline', 'feeding_info'])
           .where('isRead', isEqualTo: false)
           .snapshots(),
       builder: (context, snapshot) {
